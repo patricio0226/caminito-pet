@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caminito Pet — Inicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Paytone+One&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:   #FF6B35;
+      --orange-dk:#E5521E;
+      --amber:    #FFB347;
+      --cream:    #FFF8F2;
+      --brown:    #3D2314;
+      --gray:     #6B7280;
+      --gray-lt:  #F3F4F6;
+      --white:    #FFFFFF;
+      --green:    #22C55E;
+      --blue:     #3B82F6;
+      --shadow:   0 4px 24px rgba(255,107,53,.14);
+      --r:        16px;
+    }
+
+    html, body { min-height: 100vh; font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--brown); }
+
+    /* ── NAV ────────────────────────────────── */
+    .nav {
+      background: white;
+      border-bottom: 1px solid #F0EBE5;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Paytone One', sans-serif;
+      font-size: 1.3rem; color: var(--orange);
+    }
+    .nav-brand span { font-size: 1.5rem; }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+
+    .nav-tabs {
+      display: flex; gap: 4px;
+      background: var(--gray-lt); border-radius: 10px; padding: 4px;
+    }
+    .nav-tab {
+      padding: 8px 16px; border: none; background: transparent;
+      border-radius: 8px; font-family: 'Nunito', sans-serif;
+      font-size: .85rem; font-weight: 700; cursor: pointer; color: var(--gray);
+      transition: all .2s;
+    }
+    .nav-tab.active { background: white; color: var(--orange); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+
+    .avatar-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--amber));
+      border: none; cursor: pointer; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 800;
+      position: relative;
+    }
+    .logout-btn {
+      padding: 8px 16px; background: transparent; border: 2px solid #E5E7EB;
+      border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: .85rem;
+      font-weight: 700; cursor: pointer; color: var(--gray);
+      transition: all .2s;
+    }
+    .logout-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ── MAIN LAYOUT ─────────────────────────── */
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+
+    /* ── SECTIONS ─────────────────────────────── */
+    .section { display: none; animation: fadeIn .3s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── HERO SEARCH ──────────────────────────── */
+    .hero-search {
+      background: linear-gradient(135deg, var(--orange-dk), var(--orange), var(--amber));
+      border-radius: 24px;
+      padding: 36px 40px;
+      color: white;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-search::after {
+      content: '🐾';
+      position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+      font-size: 120px; opacity: .12;
+    }
+    .hero-search h2 { font-family: 'Paytone One', sans-serif; font-size: 1.6rem; margin-bottom: 6px; }
+    .hero-search p  { opacity: .85; margin-bottom: 24px; font-size: 1rem; }
+
+    .search-bar {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      background: rgba(255,255,255,.2); backdrop-filter: blur(12px);
+      border-radius: 16px; padding: 16px;
+      border: 1px solid rgba(255,255,255,.3);
+    }
+    .search-field { flex: 1; min-width: 160px; }
+    .search-field label { display: block; font-size: .75rem; font-weight: 700; opacity: .8; margin-bottom: 4px; }
+    .search-field select, .search-field input {
+      width: 100%; background: rgba(255,255,255,.25); border: 1px solid rgba(255,255,255,.4);
+      border-radius: 10px; padding: 10px 12px;
+      color: white; font-family: 'Nunito', sans-serif; font-size: .9rem; font-weight: 600;
+      outline: none;
+    }
+    .search-field select option { background: var(--brown); }
+    .search-field input::placeholder { color: rgba(255,255,255,.6); }
+
+    .btn-search {
+      padding: 12px 28px; background: white; color: var(--orange);
+      border: none; border-radius: 12px;
+      font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800;
+      cursor: pointer; align-self: flex-end; white-space: nowrap;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-search:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+
+    /* ── SECTION HEADER ─────────────────────── */
+    .sec-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .sec-header h3 { font-size: 1.2rem; font-weight: 900; }
+    .sec-header a  { color: var(--orange); font-size: .9rem; font-weight: 700; text-decoration: none; }
+
+    /* ── DESTINATION CARDS ───────────────────── */
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .dest-card {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      cursor: pointer; transition: transform .2s, box-shadow .2s;
+      position: relative;
+    }
+    .dest-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+    .dest-thumb {
+      width: 100%; height: 160px; object-fit: cover;
+      background: linear-gradient(135deg, #FFB347, #FF6B35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
+    }
+    .dest-info { padding: 14px 16px; background: white; }
+    .dest-info h4 { font-weight: 800; margin-bottom: 4px; }
+    .dest-info .price { color: var(--orange); font-weight: 800; font-size: .9rem; }
+    .dest-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--orange); color: white;
+      border-radius: 100px; padding: 4px 10px;
+      font-size: .7rem; font-weight: 800;
+    }
+
+    /* ── ACTIVE TRIP ─────────────────────────── */
+    .trip-card {
+      background: white; border-radius: 20px;
+      padding: 24px; box-shadow: var(--shadow);
+      margin-bottom: 32px;
+      border-left: 5px solid var(--orange);
+    }
+    .trip-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .trip-header h3 { font-size: 1.1rem; font-weight: 900; }
+    .badge-live {
+      background: #FEF2F2; color: #EF4444;
+      padding: 5px 12px; border-radius: 100px;
+      font-size: .78rem; font-weight: 800;
+      display: flex; align-items: center; gap: 5px;
+      animation: blink 1.5s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.5} }
+    .badge-live::before { content:'●'; }
+
+    .progress-bar {
+      height: 8px; background: var(--gray-lt); border-radius: 100px; overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--orange), var(--amber));
+      border-radius: 100px; transition: width 1s ease;
+    }
+
+    .trip-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+    .trip-meta-item { display: flex; flex-direction: column; }
+    .trip-meta-item span:first-child { font-size: .75rem; color: var(--gray); font-weight: 700; }
+    .trip-meta-item span:last-child  { font-size: .95rem; font-weight: 800; }
+
+    .btn-track {
+      margin-top: 18px; padding: 12px 24px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dk));
+      color: white; border: none; border-radius: 12px;
+      font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform .15s;
+    }
+    .btn-track:hover { transform: translateY(-2px); }
+
+    /* ── PET CARDS ───────────────────────────── */
+    .pet-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 32px;
+    }
+    .pet-card {
+      background: white; border-radius: 20px; padding: 20px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      text-align: center; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      border: 2px solid transparent;
+    }
+    .pet-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--orange); }
+    .pet-avatar {
+      width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 12px;
+      background: linear-gradient(135deg, #FFE0CC, var(--amber));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; position: relative;
+    }
+    .pet-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+    .pet-name { font-weight: 900; font-size: 1rem; margin-bottom: 4px; }
+    .pet-info { color: var(--gray); font-size: .85rem; }
+
+    .pet-add-card {
+      background: white; border-radius: 20px; padding: 20px;
+      border: 2px dashed #E5E7EB; text-align: center; cursor: pointer;
+      transition: all .2s; color: var(--gray);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 160px;
+    }
+    .pet-add-card:hover { border-color: var(--orange); color: var(--orange); }
+    .pet-add-card .add-icon { font-size: 2rem; margin-bottom: 8px; }
+    .pet-add-card span { font-weight: 700; font-size: .9rem; }
+
+    /* ── RESERVAS LIST ───────────────────────── */
+    .reserva-item {
+      background: white; border-radius: 16px;
+      padding: 20px; margin-bottom: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+      display: flex; align-items: center; gap: 16px;
+      transition: transform .15s;
+    }
+    .reserva-item:hover { transform: translateX(4px); }
+    .reserva-icon { font-size: 2rem; flex-shrink: 0; }
+    .reserva-body { flex: 1; }
+    .reserva-body h4 { font-weight: 800; margin-bottom: 2px; }
+    .reserva-body p  { color: var(--gray); font-size: .85rem; }
+    .estado-badge {
+      padding: 5px 14px; border-radius: 100px; font-size: .78rem; font-weight: 800;
+    }
+    .estado-en_ruta    { background: #FEF2F2; color: #EF4444; }
+    .estado-pendiente  { background: #FFF7ED; color: #F97316; }
+    .estado-aceptada   { background: #EFF6FF; color: #3B82F6; }
+    .estado-completada { background: #F0FDF4; color: #22C55E; }
+    .estado-rechazada  { background: #FEF2F2; color: #6B7280; }
+
+    /* ── MODAL ───────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      z-index: 200; display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none; transition: opacity .25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: white; border-radius: 24px; padding: 32px;
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      transform: scale(.95) translateY(20px);
+      transition: transform .25s;
+    }
+    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+    .modal h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 20px; }
+    .modal .close-btn {
+      float: right; background: var(--gray-lt); border: none; border-radius: 50%;
+      width: 32px; height: 32px; cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border: 2px solid #E5E7EB; border-radius: 12px;
+      font-family: 'Nunito', sans-serif; font-size: .95rem; outline: none;
+      transition: border-color .2s;
+    }
+    .field input:focus, .field select:focus { border-color: var(--orange); }
+
+    .cert-options { display: flex; gap: 10px; margin-top: 4px; }
+    .cert-btn {
+      flex: 1; padding: 10px; border: 2px solid #E5E7EB; border-radius: 10px;
+      background: white; cursor: pointer; font-family: 'Nunito', sans-serif;
+      font-size: .85rem; font-weight: 700; transition: all .2s;
+    }
+    .cert-btn.selected { border-color: var(--orange); background: #FFF7ED; color: var(--orange); }
+
+    .upload-area {
+      border: 2px dashed #E5E7EB; border-radius: 12px; padding: 24px;
+      text-align: center; cursor: pointer; transition: all .2s;
+    }
+    .upload-area:hover { border-color: var(--orange); }
+    .upload-area input { display: none; }
+    .preview-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 8px auto 0; display: block; }
+
+    /* QR MODAL */
+    .qr-box { text-align: center; padding: 20px 0; }
+    .qr-amount { font-size: 2rem; font-weight: 900; color: var(--orange); margin-bottom: 16px; }
+    .qr-canvas { border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+    .yape-info { background: #F0FDF4; border-radius: 12px; padding: 16px; margin-top: 16px; }
+    .yape-info p { font-size: .9rem; color: #16A34A; font-weight: 700; }
+
+    .voucher-upload {
+      margin-top: 16px; border: 2px dashed #E5E7EB;
+      border-radius: 12px; padding: 20px; text-align: center; cursor: pointer;
+    }
+    .voucher-upload input { display: none; }
+
+    /* ── TOAST ────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--brown); color: white; padding: 12px 24px;
+      border-radius: 100px; font-size: .9rem; font-weight: 700; z-index: 999;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1); pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: #22C55E; }
+    .toast.error   { background: #EF4444; }
+
+    /* ── BUTTONS ─────────────────────────────── */
+    .btn-primary {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dk));
+      color: white; border: none; border-radius: 12px;
+      font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800;
+      cursor: pointer; transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 16px rgba(255,107,53,.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      width: 100%; padding: 13px; background: white; border: 2px solid #E5E7EB;
+      border-radius: 12px; font-family: 'Nunito', sans-serif; font-size: 1rem;
+      font-weight: 700; cursor: pointer; margin-top: 10px; transition: all .2s;
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 640px) {
+      .nav-tabs { display: none; }
+      .hero-search { padding: 24px 20px; }
+      .hero-search::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═════════════ NAV ═════════════ -->
+<nav class="nav">
+  <div class="nav-brand"><span>🐾</span> Caminito Pet</div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('inicio')">🏠 Inicio</button>
+    <button class="nav-tab" onclick="showSection('reservas')">📋 Reservas</button>
+    <button class="nav-tab" onclick="showSection('mascotas')">🐶 Mis mascotas</button>
+  </div>
+
+  <div class="nav-right">
+    <div class="avatar-btn" id="avatarBtn" title="Mi perfil"></div>
+    <button class="logout-btn" onclick="doLogout()">Salir</button>
+  </div>
+</nav>
+
+<!-- ═════════════ MAIN ═════════════ -->
+<main>
+
+  <!-- ── SECTION INICIO ── -->
+  <section class="section active" id="secInicio">
+
+    <!-- Welcome + Search -->
+    <div class="hero-search">
+      <h2 id="welcomeMsg">¡Hola, María! 🐾</h2>
+      <p>¿A dónde viaja tu mascota hoy?</p>
+
+      <div class="search-bar">
+        <div class="search-field">
+          <label>Origen</label>
+          <select id="searchOrigen">
+            <option>Lima (Miraflores)</option>
+            <option>Lima (San Isidro)</option>
+            <option>Lima (Surco)</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Destino</label>
+          <select id="searchDestino">
+            <option value="">¿Destino?</option>
+            <option>Ica</option>
+            <option>Arequipa</option>
+            <option>Cusco</option>
+            <option>Trujillo</option>
+            <option>Piura</option>
+            <option>Chiclayo</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Fecha</label>
+          <input type="date" id="searchFecha" />
+        </div>
+        <button class="btn-search" onclick="openReservaModal()">🔍 Buscar</button>
+      </div>
+    </div>
+
+    <!-- Active trip -->
+    <div id="viajeActivo"></div>
+
+    <!-- Destinations -->
+    <div class="sec-header">
+      <h3>🗺️ Rutas populares</h3>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+
+  </section>
+
+  <!-- ── SECTION RESERVAS ── -->
+  <section class="section" id="secReservas">
+    <div class="sec-header">
+      <h3>📋 Mis reservas</h3>
+      <button class="btn-track" style="padding:10px 18px;font-size:.9rem" onclick="openReservaModal()">+ Nueva reserva</button>
+    </div>
+    <div id="reservasList"></div>
+  </section>
+
+  <!-- ── SECTION MASCOTAS ── -->
+  <section class="section" id="secMascotas">
+    <div class="sec-header">
+      <h3>🐶 Mis mascotas</h3>
+    </div>
+    <div class="pet-grid" id="petGrid"></div>
+  </section>
+
+</main>
+
+<!-- ══════════════════ MODALES ══════════════════ -->
+
+<!-- Nueva Mascota -->
+<div class="modal-overlay" id="modalMascota">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal('modalMascota')">✕</button>
+    <h3>🐾 Registrar mascota</h3>
+
+    <div class="field"><label>Nombre de la mascota</label><input id="mNombre" placeholder="Ej: Rocky" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label>Especie</label>
+        <select id="mEspecie">
+          <option>Perro</option><option>Gato</option><option>Conejo</option><option>Otro</option>
+        </select>
+      </div>
+      <div class="field"><label>Peso (kg)</label><input id="mPeso" type="number" placeholder="12" /></div>
+    </div>
+    <div class="field"><label>Raza</label><input id="mRaza" placeholder="Ej: Labrador" /></div>
+
+    <div class="field">
+      <label>¿Tiene certificado veterinario?</label>
+      <div class="cert-options">
+        <button class="cert-btn selected" id="certSi" onclick="selectCert(true)">✅ Sí, tengo</button>
+        <button class="cert-btn" id="certNo" onclick="selectCert(false)">❌ No, ayúdame</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Foto de tu mascota (opcional)</label>
+      <div class="upload-area" onclick="document.getElementById('petFotoInput').click()">
+        <div id="uploadPlaceholder">📸 Haz clic para subir foto</div>
+        <input type="file" id="petFotoInput" accept="image/*" onchange="previewPetFoto(this)" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="guardarMascota()">Guardar mascota 🐾</button>
+  </div>
+</div>
+
+<!-- Nueva Reserva -->
+<div class="modal-overlay" id="modalReserva">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal('modalReserva')">✕</button>
+    <h3>🚐 Nueva reserva</h3>
+
+    <div class="field"><label>Mascota</label>
+      <select id="rMascota"><option value="">— Selecciona tu mascota —</option></select>
+    </div>
+    <div class="field"><label>Origen</label>
+      <select id="rOrigen">
+        <option>Lima (Miraflores)</option><option>Lima (San Isidro)</option><option>Lima (Surco)</option>
+      </select>
+    </div>
+    <div class="field"><label>Destino</label>
+      <select id="rDestino" onchange="updatePrecio()">
+        <option value="">— Elige destino —</option>
+        <option>Ica</option><option>Arequipa</option><option>Cusco</option>
+        <option>Trujillo</option><option>Piura</option><option>Chiclayo</option>
+      </select>
+    </div>
+    <div class="field"><label>Fecha de viaje</label><input type="date" id="rFecha" /></div>
+
+    <div id="precioEstimado" style="display:none;background:#FFF7ED;border-radius:12px;padding:14px;margin-bottom:16px;border:1px solid #FED7AA;">
+      <p style="font-size:.85rem;color:var(--gray);font-weight:700;">💰 Precio estimado</p>
+      <p id="precioValor" style="font-size:1.4rem;font-weight:900;color:var(--orange);"></p>
+    </div>
+
+    <!-- Requisitos -->
+    <div style="background:#F0FDF4;border-radius:12px;padding:14px;margin-bottom:16px;">
+      <p style="font-size:.8rem;font-weight:800;color:#16A34A;margin-bottom:6px;">✅ Requisitos de viaje</p>
+      <p style="font-size:.8rem;color:#166534;">✓ Vacuna antirrábica vigente<br>✓ Certificado veterinario &lt;30 días<br>✓ Peso máximo por jaula: 25 kg</p>
+    </div>
+
+    <button class="btn-primary" onclick="confirmarReserva()">Continuar al pago →</button>
+  </div>
+</div>
+
+<!-- Pago QR (Yape) -->
+<div class="modal-overlay" id="modalPago">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal('modalPago')">✕</button>
+    <h3>💳 Paga con Yape</h3>
+
+    <div class="qr-box">
+      <div class="qr-amount" id="qrAmount">S/ 120</div>
+      <canvas id="qrCanvas" width="220" height="220" class="qr-canvas"></canvas>
+
+      <div class="yape-info">
+        <p>📱 Yape al número: <strong>987 654 321</strong></p>
+        <p>👤 A nombre de: <strong>Caminito Pet SAC</strong></p>
+      </div>
+
+      <div class="voucher-upload" onclick="document.getElementById('voucherInput').click()">
+        <div id="voucherPlaceholder">📎 Subir voucher de pago</div>
+        <input type="file" id="voucherInput" accept="image/*" onchange="previewVoucher(this)" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="finalizarPago()">✅ Confirmar pago y reserva</button>
+    <button class="btn-secondary" onclick="closeModal('modalPago')">Cancelar</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Scripts -->
+<script src="../models/AppModel.js"></script>
+<script src="../controllers/AuthController.js"></script>
+<script src="../controllers/ReservaController.js"></script>
+<script>
+
+  /* ── INIT ─────────────────────────────────── */
+  let currentUser = null;
+  let certTiene   = true;
+  let petFotoB64  = null;
+  let reservaTemp = null;
+
+  const DESTINOS = [
+    { nombre: 'Ica',      emoji: '🏜️', precio: 'S/ 80–120',  distancia: '306 km',  imagen: '🏜️' },
+    { nombre: 'Arequipa', emoji: '🌋', precio: 'S/ 250–400', distancia: '1009 km', imagen: '🌋' },
+    { nombre: 'Cusco',    emoji: '⛰️', precio: 'S/ 300–450', distancia: '1105 km', imagen: '⛰️' },
+    { nombre: 'Trujillo', emoji: '🐴', precio: 'S/ 100–150', distancia: '555 km',  imagen: '🐴' },
+    { nombre: 'Piura',    emoji: '🌊', precio: 'S/ 180–250', distancia: '981 km',  imagen: '🌊' },
+    { nombre: 'Chiclayo', emoji: '🦅', precio: 'S/ 150–200', distancia: '766 km',  imagen: '🦅' },
+  ];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    currentUser = AuthController.protegerRuta('cliente');
+    if (!currentUser) return;
+
+    // Avatar inicial
+    document.getElementById('avatarBtn').textContent = currentUser.nombre.charAt(0).toUpperCase();
+    document.getElementById('welcomeMsg').textContent = `¡Hola, ${currentUser.nombre.split(' ')[0]}! 🐾`;
+
+    // Set fecha mínima
+    const hoy = new Date().toISOString().split('T')[0];
+    document.getElementById('searchFecha').value = hoy;
+    document.getElementById('rFecha').min = hoy;
+
+    renderDestinos();
+    renderViajeActivo();
+    renderReservas();
+    renderMascotas();
+    populateMascotasSelect();
+  });
+
+  /* ── SECCIONES ───────────────────────────── */
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('sec' + id.charAt(0).toUpperCase() + id.slice(1)).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  /* ── DESTINOS ─────────────────────────────── */
+  function renderDestinos() {
+    const grid = document.getElementById('destGrid');
+    grid.innerHTML = DESTINOS.map(d => `
+      <div class="dest-card" onclick="quickReserva('${d.nombre}')">
+        <div class="dest-badge">Popular</div>
+        <div class="dest-thumb" style="font-size:72px;line-height:160px;text-align:center;">${d.imagen}</div>
+        <div class="dest-info">
+          <h4>${d.emoji} ${d.nombre}</h4>
+          <p class="price">${d.precio} • ${d.distancia}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function quickReserva(destino) {
+    document.getElementById('searchDestino').value = destino;
+    openReservaModal();
+    setTimeout(() => { document.getElementById('rDestino').value = destino; updatePrecio(); }, 100);
+  }
+
+  /* ── VIAJE ACTIVO ─────────────────────────── */
+  function renderViajeActivo() {
+    const viaje = ReservaController.viactivo(currentUser.id);
+    const el = document.getElementById('viajeActivo');
+    if (!viaje) { el.innerHTML = ''; return; }
+
+    const mascota = AppModel.mascotas.porId(viaje.mascotaId);
+    el.innerHTML = `
+      <div class="trip-card">
+        <div class="trip-header">
+          <h3>🐾 ${mascota?.nombre || 'Tu mascota'} está en camino</h3>
+          <span class="badge-live">EN VIVO</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${viaje.progreso}%"></div></div>
+        <div class="trip-meta">
+          <div class="trip-meta-item"><span>Ruta</span><span>${viaje.origen} → ${viaje.destino}</span></div>
+          <div class="trip-meta-item"><span>Progreso</span><span>${viaje.progreso}% completado</span></div>
+          <div class="trip-meta-item"><span>Llegada est.</span><span>${viaje.llegada || '—'}</span></div>
+          <div class="trip-meta-item"><span>Ubicación</span><span>${viaje.ubicacionActual}</span></div>
+          <div class="trip-meta-item"><span>Temp.</span><span>${viaje.temperatura}</span></div>
+        </div>
+        <button class="btn-track">📍 Ver ubicación en vivo</button>
+      </div>
+    `;
+  }
+
+  /* ── RESERVAS ─────────────────────────────── */
+  function renderReservas() {
+    const lista = ReservaController.reservasCliente(currentUser.id);
+    const el    = document.getElementById('reservasList');
+    if (!lista.length) {
+      el.innerHTML = '<p style="color:var(--gray);text-align:center;padding:40px">Aún no tienes reservas. ¡Crea la primera! 🐾</p>';
+      return;
+    }
+    el.innerHTML = lista.reverse().map(r => `
+      <div class="reserva-item">
+        <div class="reserva-icon">${r.mascota?.especie === 'Gato' ? '🐱' : '🐶'}</div>
+        <div class="reserva-body">
+          <h4>${r.mascota?.nombre || '?'} — ${r.origen} → ${r.destino}</h4>
+          <p>📅 ${r.fecha} &nbsp;|&nbsp; 💰 S/ ${r.precio}</p>
+        </div>
+        <span class="estado-badge estado-${r.estado}">${estadoLabel(r.estado)}</span>
+      </div>
+    `).join('');
+  }
+
+  function estadoLabel(e) {
+    const m = { pendiente:'Pendiente', aceptada:'Aceptada', en_ruta:'En ruta', completada:'Completada', rechazada:'Rechazada' };
+    return m[e] || e;
+  }
+
+  /* ── MASCOTAS ─────────────────────────────── */
+  function renderMascotas() {
+    const lista = AppModel.mascotas.porDueno(currentUser.id);
+    const grid  = document.getElementById('petGrid');
+    const cards = lista.map(m => `
+      <div class="pet-card">
+        <div class="pet-avatar">
+          ${m.foto ? `<img class="pet-img" src="${m.foto}" alt="${m.nombre}">` : (m.especie === 'Gato' ? '🐱' : '🐶')}
+        </div>
+        <div class="pet-name">${m.nombre}</div>
+        <div class="pet-info">${m.especie} · ${m.raza}<br>${m.peso} kg ${m.certificado ? '· ✅ Certificado' : ''}</div>
+      </div>
+    `).join('');
+    grid.innerHTML = cards + `
+      <div class="pet-add-card" onclick="openModal('modalMascota')">
+        <div class="add-icon">➕</div>
+        <span>Agregar mascota</span>
+      </div>
+    `;
+  }
+
+  function populateMascotasSelect() {
+    const lista  = AppModel.mascotas.porDueno(currentUser.id);
+    const select = document.getElementById('rMascota');
+    select.innerHTML = '<option value="">— Selecciona tu mascota —</option>' +
+      lista.map(m => `<option value="${m.id}">${m.nombre} (${m.especie})</option>`).join('');
+  }
+
+  /* ── MASCOTA FORM ─────────────────────────── */
+  function selectCert(val) {
+    certTiene = val;
+    document.getElementById('certSi').classList.toggle('selected', val);
+    document.getElementById('certNo').classList.toggle('selected', !val);
+  }
+
+  function previewPetFoto(input) {
+    if (!input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      petFotoB64 = e.target.result;
+      document.getElementById('uploadPlaceholder').innerHTML =
+        `<img src="${petFotoB64}" class="preview-img"><p style="margin-top:8px;font-size:.8rem;color:var(--gray)">Foto cargada ✅</p>`;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  function guardarMascota() {
+    const nombre = document.getElementById('mNombre').value.trim();
+    const especie= document.getElementById('mEspecie').value;
+    const peso   = document.getElementById('mPeso').value;
+    const raza   = document.getElementById('mRaza').value.trim();
+    if (!nombre || !peso || !raza) { showToast('Completa todos los campos 🐾', 'error'); return; }
+
+    AppModel.mascotas.crear({ duenoId: currentUser.id, nombre, especie, raza, peso, certificado: certTiene, foto: petFotoB64 });
+    closeModal('modalMascota');
+    renderMascotas();
+    populateMascotasSelect();
+    showToast(`¡${nombre} registrado! 🐾`, 'success');
+    // Reset
+    document.getElementById('mNombre').value = '';
+    document.getElementById('mPeso').value = '';
+    document.getElementById('mRaza').value = '';
+    petFotoB64 = null;
+    document.getElementById('uploadPlaceholder').innerHTML = '📸 Haz clic para subir foto';
+  }
+
+  /* ── RESERVA FORM ─────────────────────────── */
+  function openReservaModal() {
+    populateMascotasSelect();
+    const destSearch = document.getElementById('searchDestino').value;
+    if (destSearch) { document.getElementById('rDestino').value = destSearch; updatePrecio(); }
+    openModal('modalReserva');
+  }
+
+  function updatePrecio() {
+    const destino = document.getElementById('rDestino').value;
+    const box     = document.getElementById('precioEstimado');
+    if (!destino) { box.style.display = 'none'; return; }
+    const p = ReservaController.getPrecio(destino);
+    document.getElementById('precioValor').textContent = `S/ ${p.min} – S/ ${p.max}`;
+    box.style.display = 'block';
+  }
+
+  function confirmarReserva() {
+    const mascotaId = document.getElementById('rMascota').value;
+    const origen    = document.getElementById('rOrigen').value;
+    const destino   = document.getElementById('rDestino').value;
+    const fecha     = document.getElementById('rFecha').value;
+    if (!mascotaId || !destino || !fecha) { showToast('Completa todos los campos 🐾', 'error'); return; }
+
+    const p = ReservaController.getPrecio(destino);
+    const precio = Math.round((p.min + p.max) / 2);
+
+    reservaTemp = { mascotaId, origen, destino, fecha, precio };
+    closeModal('modalReserva');
+    document.getElementById('qrAmount').textContent = `S/ ${precio}`;
+    generarQR(precio);
+    openModal('modalPago');
+  }
+
+  /* ── QR YAPE ──────────────────────────────── */
+  function generarQR(monto) {
+    const canvas = document.getElementById('qrCanvas');
+    const ctx    = canvas.getContext('2d');
+    const size   = 220;
+    ctx.clearRect(0, 0, size, size);
+
+    // Fondo
+    ctx.fillStyle = '#FFFFFF';
+    ctx.roundRect ? (ctx.beginPath(), ctx.roundRect(0,0,size,size,16), ctx.fill()) : ctx.fillRect(0,0,size,size);
+
+    // QR simulado con módulos aleatorios pero deterministas
+    const seed = monto * 7 + 42;
+    const mod  = 21;
+    const cellSize = Math.floor((size - 40) / mod);
+    const off  = 20;
+
+    // Colores Yape
+    ctx.fillStyle = '#6D1FDB';
+
+    for (let row = 0; row < mod; row++) {
+      for (let col = 0; col < mod; col++) {
+        // Esquinas fijas (finder patterns)
+        const inFinder = (row < 7 && col < 7) || (row < 7 && col >= mod-7) || (row >= mod-7 && col < 7);
+        const bit = inFinder
+          ? ((row === 0 || row === 6 || col === 0 || col === 6) ? 1 :
+             (row >= 2 && row <= 4 && col >= 2 && col <= 4) ? 1 : 0)
+          : ((Math.sin(seed + row * 13 + col * 7) > 0) ? 1 : 0);
+
+        if (bit) {
+          ctx.fillRect(off + col * cellSize, off + row * cellSize, cellSize - 1, cellSize - 1);
+        }
+      }
+    }
+
+    // Logo centro
+    ctx.fillStyle = '#6D1FDB';
+    ctx.beginPath();
+    ctx.arc(size/2, size/2, 22, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Y', size/2, size/2);
+  }
+
+  function previewVoucher(input) {
+    if (!input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('voucherPlaceholder').innerHTML =
+        `<img src="${e.target.result}" style="max-width:100%;border-radius:8px;max-height:120px;object-fit:contain;"><p style="margin-top:8px;font-size:.8rem;color:var(--gray)">Voucher adjuntado ✅</p>`;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  function finalizarPago() {
+    if (!reservaTemp) return;
+    const res = ReservaController.crearReserva(
+      currentUser.id,
+      reservaTemp.mascotaId,
+      reservaTemp.origen,
+      reservaTemp.destino,
+      reservaTemp.fecha,
+      reservaTemp.precio
+    );
+    if (res.ok) {
+      closeModal('modalPago');
+      showToast('¡Reserva creada! Te notificaremos pronto 🐾', 'success');
+      renderReservas();
+      reservaTemp = null;
+    } else {
+      showToast(res.msg, 'error');
+    }
+  }
+
+  /* ── MODAL HELPERS ────────────────────────── */
+  function openModal(id)  { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  /* ── TOAST ─────────────────────────────────── */
+  function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.className = 'toast ' + type;
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  /* ── LOGOUT ─────────────────────────────────── */
+  function doLogout() { AuthController.logout(); }
+
+  /* ── CLOSE MODAL ON OVERLAY CLICK ─────────── */
+  document.querySelectorAll('.modal-overlay').forEach(o => {
+    o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+  });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caminito Pet — Panel Conductor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Paytone+One&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:   #FF6B35;
+      --orange-dk:#E5521E;
+      --amber:    #FFB347;
+      --teal:     #0D9488;
+      --teal-lt:  #CCFBF1;
+      --cream:    #FFF8F2;
+      --brown:    #3D2314;
+      --gray:     #6B7280;
+      --gray-lt:  #F3F4F6;
+      --white:    #FFFFFF;
+      --green:    #22C55E;
+      --red:      #EF4444;
+      --shadow:   0 4px 24px rgba(255,107,53,.14);
+      --r:        16px;
+    }
+
+    html, body { min-height: 100vh; font-family: 'Nunito', sans-serif; background: #F8F5F2; color: var(--brown); }
+
+    /* ── SIDEBAR ────────────────────────────── */
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 260px; flex-shrink: 0;
+      background: var(--brown);
+      display: flex; flex-direction: column;
+      padding: 28px 20px;
+      position: sticky; top: 0; height: 100vh;
+    }
+
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Paytone One', sans-serif;
+      font-size: 1.2rem; color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .sidebar-brand span { font-size: 1.4rem; }
+
+    .sidebar-role {
+      background: rgba(255,179,71,.15); color: var(--amber);
+      border-radius: 8px; padding: 6px 12px;
+      font-size: .75rem; font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    .sidebar-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--amber));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: white; font-weight: 800;
+      margin: 0 auto 12px;
+      border: 3px solid rgba(255,179,71,.4);
+    }
+    .sidebar-name {
+      color: white; font-weight: 800; font-size: 1rem;
+      text-align: center; margin-bottom: 4px;
+    }
+    .sidebar-email { color: rgba(255,255,255,.45); font-size: .8rem; text-align: center; margin-bottom: 24px; }
+
+    .toggle-estado {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px;
+      margin-bottom: 28px; cursor: pointer; border: 1px solid rgba(255,255,255,.1);
+      transition: all .2s;
+    }
+    .toggle-estado:hover { background: rgba(255,255,255,.14); }
+    .estado-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      transition: background .3s;
+    }
+    .estado-dot.disponible { background: var(--green); box-shadow: 0 0 0 3px rgba(34,197,94,.3); }
+    .estado-dot.ocupado    { background: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,.3); }
+    .estado-label { color: white; font-weight: 700; font-size: .9rem; }
+
+    .sidebar-nav { flex: 1; }
+    .sidebar-nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; border-radius: 12px; cursor: pointer;
+      color: rgba(255,255,255,.6); font-weight: 700; font-size: .9rem;
+      transition: all .2s; margin-bottom: 4px; border: none; background: none;
+      width: 100%; text-align: left;
+    }
+    .sidebar-nav-item:hover { background: rgba(255,255,255,.08); color: white; }
+    .sidebar-nav-item.active { background: var(--orange); color: white; }
+    .sidebar-nav-item .nav-icon { font-size: 1.1rem; }
+
+    .sidebar-logout {
+      padding: 12px 16px; background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.2);
+      border-radius: 12px; color: #FCA5A5; font-family: 'Nunito', sans-serif;
+      font-size: .9rem; font-weight: 700; cursor: pointer; width: 100%;
+      display: flex; align-items: center; gap: 8px;
+      transition: all .2s;
+    }
+    .sidebar-logout:hover { background: rgba(239,68,68,.2); color: white; }
+
+    /* ── CONTENT ─────────────────────────────── */
+    .content { flex: 1; padding: 32px; overflow: auto; }
+
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .page-header h1 { font-size: 1.6rem; font-weight: 900; }
+    .page-header p  { color: var(--gray); font-size: .9rem; margin-top: 2px; }
+
+    /* ── STATS ROW ───────────────────────────── */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .stat-card {
+      background: white; border-radius: 20px; padding: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+    .stat-card .stat-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .stat-card .stat-val  { font-size: 1.8rem; font-weight: 900; }
+    .stat-card .stat-lbl  { color: var(--gray); font-size: .85rem; font-weight: 700; margin-top: 2px; }
+    .stat-card.orange { background: linear-gradient(135deg, var(--orange), var(--orange-dk)); color: white; }
+    .stat-card.orange .stat-lbl { color: rgba(255,255,255,.75); }
+
+    /* ── SECTION TABS ────────────────────────── */
+    .tab-bar { display: flex; gap: 8px; margin-bottom: 20px; }
+    .tab-pill {
+      padding: 10px 20px; background: white; border: 2px solid #E5E7EB;
+      border-radius: 100px; font-family: 'Nunito', sans-serif;
+      font-size: .9rem; font-weight: 700; cursor: pointer; color: var(--gray);
+      transition: all .2s;
+    }
+    .tab-pill.active { background: var(--orange); border-color: var(--orange); color: white; }
+    .tab-content { display: none; animation: fadeIn .3s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── ASIGNACION CARD ─────────────────────── */
+    .asig-card {
+      background: white; border-radius: 20px; padding: 24px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      margin-bottom: 16px;
+      transition: transform .15s;
+    }
+    .asig-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .asig-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+    .asig-route h3 { font-size: 1.1rem; font-weight: 900; margin-bottom: 4px; }
+    .asig-route p  { color: var(--gray); font-size: .85rem; }
+
+    .asig-meta { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+    .asig-meta-item { display: flex; flex-direction: column; }
+    .asig-meta-item span:first-child { font-size: .72rem; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .asig-meta-item span:last-child  { font-size: .95rem; font-weight: 800; margin-top: 2px; }
+
+    .mascota-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #FFF7ED; border-radius: 12px; padding: 10px 14px;
+      margin-bottom: 20px;
+    }
+    .mascota-chip .chip-icon { font-size: 1.5rem; }
+    .mascota-chip .chip-info h4 { font-size: .9rem; font-weight: 800; }
+    .mascota-chip .chip-info p  { font-size: .78rem; color: var(--gray); }
+
+    .asig-actions { display: flex; gap: 12px; }
+    .btn-accept {
+      flex: 1; padding: 12px; background: linear-gradient(135deg, var(--green), #16A34A);
+      color: white; border: none; border-radius: 12px;
+      font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 800;
+      cursor: pointer; transition: transform .15s;
+    }
+    .btn-accept:hover { transform: translateY(-2px); }
+    .btn-reject {
+      flex: 1; padding: 12px; background: white; border: 2px solid #FECACA;
+      color: var(--red); border-radius: 12px;
+      font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 800;
+      cursor: pointer; transition: all .15s;
+    }
+    .btn-reject:hover { background: #FEF2F2; }
+    .btn-start {
+      flex: 1; padding: 12px; background: linear-gradient(135deg, var(--blue), #1D4ED8);
+      color: white; border: none; border-radius: 12px;
+      font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 800;
+      cursor: pointer; transition: transform .15s;
+    }
+    .btn-start:hover { transform: translateY(-2px); }
+    .btn-finish {
+      flex: 1; padding: 12px; background: linear-gradient(135deg, var(--teal), #0F766E);
+      color: white; border: none; border-radius: 12px;
+      font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ── ESTADO BADGE ────────────────────────── */
+    .badge {
+      padding: 5px 14px; border-radius: 100px; font-size: .78rem; font-weight: 800;
+    }
+    .badge-pendiente  { background: #FFF7ED; color: #F97316; }
+    .badge-aceptada   { background: #EFF6FF; color: #3B82F6; }
+    .badge-en_ruta    { background: #FEF2F2; color: var(--red); animation: blink 1.5s infinite; }
+    .badge-completada { background: #F0FDF4; color: var(--green); }
+    .badge-rechazada  { background: #F3F4F6; color: var(--gray); }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:.5} }
+
+    /* ── EMPTY STATE ─────────────────────────── */
+    .empty {
+      text-align: center; padding: 60px 20px; color: var(--gray);
+    }
+    .empty .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+    .empty p { font-weight: 700; }
+
+    /* ── TOAST ────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--brown); color: white; padding: 12px 24px;
+      border-radius: 100px; font-size: .9rem; font-weight: 700; z-index: 999;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1); pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: #22C55E; }
+    .toast.error   { background: #EF4444; }
+
+    /* ── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 768px) {
+      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; padding: 16px; }
+      .layout  { flex-direction: column; }
+      .sidebar-avatar, .sidebar-name, .sidebar-email, .toggle-estado { display: none; }
+      .sidebar-nav { display: flex; gap: 8px; }
+      .sidebar-nav-item { padding: 8px 14px; }
+      .content { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ════════ SIDEBAR ════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span>🐾</span> Caminito Pet</div>
+    <div class="sidebar-role">🚐 Panel Conductor</div>
+
+    <div class="sidebar-avatar" id="sideAvatar"></div>
+    <div class="sidebar-name"  id="sideName">Cargando...</div>
+    <div class="sidebar-email" id="sideEmail"></div>
+
+    <!-- Toggle disponible/ocupado -->
+    <div class="toggle-estado" onclick="toggleEstado()" id="estadoToggle">
+      <div class="estado-dot disponible" id="estadoDot"></div>
+      <span class="estado-label" id="estadoLabel">Disponible</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="sidebar-nav-item active" id="navPendientes" onclick="switchTab('pendientes')">
+        <span class="nav-icon">📋</span> Solicitudes
+        <span id="pendBadge" style="margin-left:auto;background:var(--orange);color:white;border-radius:100px;padding:2px 8px;font-size:.75rem;"></span>
+      </button>
+      <button class="sidebar-nav-item" id="navMisViajes" onclick="switchTab('misViajes')">
+        <span class="nav-icon">🚐</span> Mis viajes
+      </button>
+    </nav>
+
+    <button class="sidebar-logout" onclick="doLogout()">🚪 Cerrar sesión</button>
+  </aside>
+
+  <!-- ════════ CONTENT ════════ -->
+  <main class="content">
+
+    <div class="page-header">
+      <div>
+        <h1 id="headerTitle">📋 Solicitudes de viaje</h1>
+        <p id="headerSub">Acepta o rechaza las solicitudes pendientes</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row" id="statsRow"></div>
+
+    <!-- Solicitudes pendientes -->
+    <div class="tab-content active" id="tabPendientes">
+      <div id="pendientesList"></div>
+    </div>
+
+    <!-- Mis viajes -->
+    <div class="tab-content" id="tabMisViajes">
+      <div id="misViajesList"></div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Scripts -->
+<script src="../../models/AppModel.js"></script>
+<script src="../../controllers/AuthController.js"></script>
+<script src="../../controllers/ConductorController.js"></script>
+<script>
+
+  let currentUser  = null;
+  let estadoActual = 'disponible';
+
+  /* ── INIT ─────────────────────────────────── */
+  document.addEventListener('DOMContentLoaded', () => {
+    currentUser = AuthController.protegerRuta('conductor');
+    if (!currentUser) return;
+
+    // Sidebar info
+    document.getElementById('sideAvatar').textContent = currentUser.nombre.charAt(0).toUpperCase();
+    document.getElementById('sideName').textContent  = currentUser.nombre;
+    document.getElementById('sideEmail').textContent = currentUser.email;
+
+    // Estado guardado
+    const userData = AppModel.usuarios.todos().find(u => u.id === currentUser.id);
+    estadoActual   = userData?.estado || 'disponible';
+    updateEstadoUI();
+
+    renderAll();
+  });
+
+  /* ── RENDER ALL ──────────────────────────── */
+  function renderAll() {
+    renderStats();
+    renderPendientes();
+    renderMisViajes();
+  }
+
+  /* ── STATS ───────────────────────────────── */
+  function renderStats() {
+    const todas      = AppModel.reservas.todas();
+    const misViajes  = todas.filter(r => r.conductorId === currentUser.id);
+    const pendientes = todas.filter(r => r.estado === 'pendiente');
+    const completadas= misViajes.filter(r => r.estado === 'completada');
+    const enRuta     = misViajes.filter(r => r.estado === 'en_ruta');
+
+    document.getElementById('pendBadge').textContent = pendientes.length || '';
+
+    document.getElementById('statsRow').innerHTML = `
+      <div class="stat-card orange">
+        <div class="stat-icon">📋</div>
+        <div class="stat-val">${pendientes.length}</div>
+        <div class="stat-lbl">Solicitudes pendientes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🚐</div>
+        <div class="stat-val">${enRuta.length}</div>
+        <div class="stat-lbl">Viajes en curso</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-val">${completadas.length}</div>
+        <div class="stat-lbl">Completados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-val">4.9</div>
+        <div class="stat-lbl">Calificación</div>
+      </div>
+    `;
+  }
+
+  /* ── PENDIENTES ──────────────────────────── */
+  function renderPendientes() {
+    const pendientes = AppModel.reservas.pendientes();
+    const el = document.getElementById('pendientesList');
+
+    if (!pendientes.length) {
+      el.innerHTML = `<div class="empty"><div class="empty-icon">🐾</div><p>No hay solicitudes pendientes</p><p style="font-size:.85rem;margin-top:8px">¡Estás al día! Revisá de nuevo pronto.</p></div>`;
+      return;
+    }
+
+    el.innerHTML = pendientes.map(r => buildCard(r, 'pendiente')).join('');
+  }
+
+  /* ── MIS VIAJES ─────────────────────────── */
+  function renderMisViajes() {
+    const todas   = AppModel.reservas.todas();
+    const mis     = todas.filter(r => r.conductorId === currentUser.id);
+    const el      = document.getElementById('misViajesList');
+
+    if (!mis.length) {
+      el.innerHTML = `<div class="empty"><div class="empty-icon">🚐</div><p>Aún no tienes viajes asignados</p><p style="font-size:.85rem;margin-top:8px">Acepta solicitudes para verlas aquí.</p></div>`;
+      return;
+    }
+
+    el.innerHTML = mis.reverse().map(r => buildCard(r, r.estado)).join('');
+  }
+
+  /* ── BUILD CARD ─────────────────────────── */
+  function buildCard(r, estado) {
+    const mascota = AppModel.mascotas.porId(r.mascotaId);
+    const cliente = AppModel.usuarios.todos().find(u => u.id === r.clienteId);
+    const emoji   = mascota?.especie === 'Gato' ? '🐱' : '🐶';
+
+    let acciones = '';
+    if (estado === 'pendiente') {
+      acciones = `
+        <button class="btn-accept" onclick="aceptar('${r.id}')">✅ Aceptar viaje</button>
+        <button class="btn-reject" onclick="rechazar('${r.id}')">✕ Rechazar</button>
+      `;
+    } else if (estado === 'aceptada') {
+      acciones = `<button class="btn-start" onclick="iniciar('${r.id}')">🚐 Iniciar viaje</button>`;
+    } else if (estado === 'en_ruta') {
+      acciones = `<button class="btn-finish" onclick="completar('${r.id}')">🏁 Marcar completado</button>`;
+    }
+
+    return `
+      <div class="asig-card" id="card-${r.id}">
+        <div class="asig-header">
+          <div class="asig-route">
+            <h3>${r.origen} → ${r.destino}</h3>
+            <p>📅 ${r.fecha}</p>
+          </div>
+          <span class="badge badge-${estado}">${estadoLabel(estado)}</span>
+        </div>
+
+        <div class="mascota-chip">
+          <span class="chip-icon">${emoji}</span>
+          <div class="chip-info">
+            <h4>${mascota?.nombre || '—'} · ${mascota?.especie || '—'}</h4>
+            <p>${mascota?.raza || '—'} · ${mascota?.peso || '—'} kg ${mascota?.certificado ? '· ✅ Certificado' : ''}</p>
+          </div>
+        </div>
+
+        <div class="asig-meta">
+          <div class="asig-meta-item"><span>Cliente</span><span>${cliente?.nombre || '—'}</span></div>
+          <div class="asig-meta-item"><span>Contacto</span><span>${cliente?.email || '—'}</span></div>
+          <div class="asig-meta-item"><span>Precio</span><span style="color:var(--orange)">S/ ${r.precio}</span></div>
+          <div class="asig-meta-item"><span>Distancia</span><span>${r.distancia}</span></div>
+        </div>
+
+        ${acciones ? `<div class="asig-actions">${acciones}</div>` : ''}
+      </div>
+    `;
+  }
+
+  function estadoLabel(e) {
+    const m = { pendiente:'⏳ Pendiente', aceptada:'✅ Aceptada', en_ruta:'🔴 En ruta', completada:'🏁 Completada', rechazada:'✕ Rechazada' };
+    return m[e] || e;
+  }
+
+  /* ── ACTIONS ─────────────────────────────── */
+  function aceptar(id) {
+    ConductorController.aceptarReserva(id, currentUser.id);
+    showToast('✅ Viaje aceptado', 'success');
+    renderAll();
+  }
+
+  function rechazar(id) {
+    ConductorController.rechazarReserva(id);
+    showToast('Viaje rechazado', '');
+    renderAll();
+  }
+
+  function iniciar(id) {
+    ConductorController.iniciarViaje(id);
+    showToast('🚐 ¡Viaje iniciado! Buen camino', 'success');
+    renderAll();
+  }
+
+  function completar(id) {
+    ConductorController.completarViaje(id);
+    showToast('🏁 ¡Viaje completado! Excelente trabajo', 'success');
+    renderAll();
+  }
+
+  /* ── ESTADO TOGGLE ───────────────────────── */
+  function toggleEstado() {
+    estadoActual = ConductorController.toggleEstado(currentUser.id, estadoActual);
+    updateEstadoUI();
+    showToast(estadoActual === 'disponible' ? '🟢 Ahora estás disponible' : '🟡 Ahora estás ocupado');
+  }
+
+  function updateEstadoUI() {
+    const dot   = document.getElementById('estadoDot');
+    const label = document.getElementById('estadoLabel');
+    dot.className  = 'estado-dot ' + estadoActual;
+    label.textContent = estadoActual === 'disponible' ? 'Disponible' : 'Ocupado';
+  }
+
+  /* ── TABS ─────────────────────────────────── */
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.sidebar-nav-item').forEach(t => t.classList.remove('active'));
+
+    if (tab === 'pendientes') {
+      document.getElementById('tabPendientes').classList.add('active');
+      document.getElementById('navPendientes').classList.add('active');
+      document.getElementById('headerTitle').textContent = '📋 Solicitudes de viaje';
+      document.getElementById('headerSub').textContent   = 'Acepta o rechaza las solicitudes pendientes';
+    } else {
+      document.getElementById('tabMisViajes').classList.add('active');
+      document.getElementById('navMisViajes').classList.add('active');
+      document.getElementById('headerTitle').textContent = '🚐 Mis viajes';
+      document.getElementById('headerSub').textContent   = 'Historial y viajes activos';
+      renderMisViajes();
+    }
+  }
+
+  /* ── TOAST ─────────────────────────────────── */
+  function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.className = 'toast ' + type;
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  /* ── LOGOUT ─────────────────────────────────── */
+  function doLogout() { AuthController.logout(); }
+
+</script>
+</body>
+</html>
